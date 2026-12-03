@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyAguilar_FcoJavier_FinalMovil.AnadirArticuloPage"
+             Title="Añadir Artículo"
+             BackgroundColor="#4e342e">
+    <ScrollView>
+        <VerticalStackLayout Padding="14" Spacing="10">
+            <Label Text="Tienda Mágica"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="White" />
+
+            <Border x:Name="BannerEstado"
+                    IsVisible="False"
+                    Padding="10"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 4">
+                <Label x:Name="LabelEstado"
+                       FontSize="12"
+                       FontAttributes="Bold" />
+            </Border>
+
+            <!-- Tarjeta Pergamino del Formulario -->
+            <Border BackgroundColor="#f5ebd6"
+                    Stroke="#c5b393"
+                    StrokeThickness="1"
+                    Padding="14"
+                    StrokeShape="RoundRectangle 4">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Nuevo artículo"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#2c221e" />
+
+                    <Label Text="Nombre del artículo" FontSize="11" TextColor="#5d4037" />
+                    <Entry x:Name="EntryNombre"
+                           Placeholder="Ej. Poción de Vida"
+                           TextColor="#2c221e"
+                           PlaceholderColor="#8d6e63"
+                           BackgroundColor="#fcf8ef" />
+
+                    <Label Text="Categoría" FontSize="11" TextColor="#5d4037" />
+                    <Picker x:Name="PickerCategoria"
+                            Title="-- Seleccionar --"
+                            TextColor="#2c221e"
+                            TitleColor="#8d6e63"
+                            BackgroundColor="#fcf8ef">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Pociones</x:String>
+                                <x:String>Amuletos</x:String>
+                                <x:String>Pergaminos</x:String>
+                                <x:String>Piedras Mágicas</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Label Text="Precio" FontSize="11" TextColor="#5d4037" />
+                    <Entry x:Name="EntryPrecio"
+                           Keyboard="Numeric"
+                           Placeholder="0.00"
+                           TextColor="#2c221e"
+                           PlaceholderColor="#8d6e63"
+                           BackgroundColor="#fcf8ef" />
+
+                    <Label Text="Existencia" FontSize="11" TextColor="#5d4037" />
+                    <Entry x:Name="EntryExistencia"
+                           Keyboard="Numeric"
+                           Placeholder="0"
+                           TextColor="#2c221e"
+                           PlaceholderColor="#8d6e63"
+                           BackgroundColor="#fcf8ef" />
+
+                    <Button Text="Agregar al inventario"
+                            Clicked="OnAgregarClicked"
+                            BackgroundColor="#9b59b6"
+                            TextColor="White"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            CornerRadius="4"
+                            Margin="0,8,0,0" />
+
+                    <Button Text="Eliminar todo el inventario"
+                            Clicked="OnEliminarTodoClicked"
+                            BackgroundColor="#8e1b1b"
+                            TextColor="White"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            CornerRadius="4" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

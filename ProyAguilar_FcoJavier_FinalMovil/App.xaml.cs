@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
-namespace ProyAguilar_FcoJavier_FinalMovil
+﻿namespace ProyAguilar_FcoJavier_FinalMovil
 {
     public partial class App : Application
     {
@@ -11,7 +9,7 @@ namespace ProyAguilar_FcoJavier_FinalMovil
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            return new Window(new AppFlyoutPage());
         }
     }
 }

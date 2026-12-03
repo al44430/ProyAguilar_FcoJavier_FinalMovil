@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyAguilar_FcoJavier_FinalMovil.TablaCategoriaPage"
+             BackgroundColor="#4e342e">
+    <Grid RowDefinitions="Auto, *, Auto" Padding="14" RowSpacing="8">
+        <Label x:Name="LabelTituloInventario"
+               Grid.Row="0"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="White" />
+
+        <!-- Contenedor Pergamino de la Tabla -->
+        <Border Grid.Row="1"
+                BackgroundColor="#f5ebd6"
+                Stroke="#c5b393"
+                StrokeThickness="1"
+                Padding="0"
+                StrokeShape="RoundRectangle 4">
+            <Grid RowDefinitions="Auto, *">
+                <!-- Encabezado oscuro de tabla -->
+                <Grid Grid.Row="0"
+                      BackgroundColor="#3e2723"
+                      Padding="10,8"
+                      ColumnDefinitions="2*, 3.5*, 1.5*, 1.2*">
+                    <Label Grid.Column="0" Text="SKU" FontSize="11" FontAttributes="Bold" TextColor="White" />
+                    <Label Grid.Column="1" Text="Artículo" FontSize="11" FontAttributes="Bold" TextColor="White" />
+                    <Label Grid.Column="2" Text="Precio" FontSize="11" FontAttributes="Bold" TextColor="White" />
+                    <Label Grid.Column="3" Text="Stock" FontSize="11" FontAttributes="Bold" TextColor="White" />
+                </Grid>
+
+                <!-- Filas de SQLite -->
+                <CollectionView x:Name="ListaArticulos" Grid.Row="1">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="20" HorizontalOptions="Center">
+                            <Label Text="No hay artículos en esta categoría."
+                                   FontSize="12"
+                                   TextColor="#5d4037" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="10,7"
+                                  ColumnDefinitions="2*, 3.5*, 1.5*, 1.2*"
+                                  BackgroundColor="#f5ebd6">
+                                <Label Grid.Column="0" Text="{Binding SKU}" FontSize="11" TextColor="#2c221e" />
+                                <Label Grid.Column="1" Text="{Binding Nombre}" FontSize="11" TextColor="#2c221e" LineBreakMode="TailTruncation" />
+                                <Label Grid.Column="2" Text="{Binding PrecioTexto}" FontSize="11" TextColor="#2c221e" />
+                                <Label Grid.Column="3" Text="{Binding Existencia}" FontSize="11" FontAttributes="Bold" TextColor="{Binding StockColor}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Border>
+
+        <Button Grid.Row="2"
+                Text="Eliminar esta tabla"
+                Clicked="OnEliminarTablaClicked"
+                BackgroundColor="#8e1b1b"
+                TextColor="White"
+                FontSize="12"
+                FontAttributes="Bold"
+                CornerRadius="4" />
+    </Grid>
+</ContentPage>
